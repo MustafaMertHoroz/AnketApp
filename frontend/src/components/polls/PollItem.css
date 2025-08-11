@@ -1,0 +1,509 @@
+.poll-item {
+  background: white;
+  border-radius: 10px;
+  padding: 20px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  margin-bottom: 15px;
+}
+
+.poll-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.chart-icon-btn {
+  background: none;
+  border: none;
+  font-size: 20px;
+  cursor: pointer;
+  padding: 5px;
+  border-radius: 5px;
+  transition: background-color 0.2s;
+}
+
+.chart-icon-btn:hover {
+  background-color: rgba(0, 0, 0, 0.05);
+}
+
+.poll-user-info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  color: inherit;
+  transition: opacity 0.2s;
+}
+
+.poll-user-info:hover {
+  opacity: 0.8;
+}
+
+.poll-avatar {
+  font-size: 24px;
+}
+
+.poll-avatar-img {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  margin-right: 10px;
+  object-fit: cover;
+}
+
+.poll-username {
+  font-weight: 600;
+  color: #333;
+}
+
+.poll-question {
+  font-size: 18px;
+  color: #333;
+  margin-bottom: 20px;
+  font-weight: 500;
+  word-wrap: break-word;
+  word-break: break-word;
+  overflow-wrap: break-word;
+  white-space: pre-wrap;
+  max-width: 100%;
+}
+
+.poll-image-container {
+  width: 100%;
+  max-width: 500px;
+  aspect-ratio: 1 / 1;
+  margin: 0 auto 20px;
+  border-radius: 8px;
+  overflow: hidden;
+  cursor: pointer;
+  position: relative;
+  display: block;
+}
+
+.poll-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.image-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.9);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  cursor: pointer;
+}
+
+.image-modal-content {
+  max-width: 90%;
+  max-height: 90%;
+  object-fit: contain;
+}
+
+.image-modal-close {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  background: white;
+  border: none;
+  font-size: 30px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.image-modal-close:hover {
+  background-color: #f0f0f0;
+}
+
+.poll-options {
+  margin-bottom: 15px;
+  margin-left: -20px;
+  margin-right: -20px;
+  padding: 0 20px;
+  background: transparent;
+}
+
+.poll-option {
+  /* Boş */
+}
+
+.option-label {
+  border: none; /* dış çerçeveyi kaldır */
+  background: transparent; /* dış arka planı kaldır */
+}
+
+.option-text {
+  /* Boş */
+}
+
+.option-result {
+  position: relative;
+  height: 40px;
+  width: 100%;
+  background: transparent; /* dış zemin yok */
+  margin-bottom: 10px;
+}
+
+.option-info {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 100%;
+  padding: 0 12px;
+  background: transparent; /* arka plan yok */
+}
+
+.option-votes {
+  font-size: 14px;
+}
+
+/* Bar container - içerdeki gri zemin kalacak */
+.option-bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 8px;
+  overflow: hidden;
+  background-color: #f5f5f5; /* içteki gri zemin */
+}
+
+.option-fill {
+  border-radius: 8px 0 0 8px;
+  transition: width 0.5s ease;
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+}
+
+/* En yüksek oy alan şık */
+.option-fill.highest {
+  background-color: #00ffc2; /* Yeşil */
+}
+
+.vertical-bar.highest {
+  background-color: #00ffc2;
+}
+
+/* Diğer şıklar */
+.option-fill.not-highest {
+  background-color: #ffc107; /* Sarı */
+}
+
+.vertical-bar.not-highest {
+  background-color: #ffc107;
+}
+
+/* Kullanıcının oy verdiği şık için ton farkı (opsiyonel) */
+.option-fill.user-voted.highest { 
+  filter: saturate(1.1); 
+}
+
+.option-fill.user-voted.not-highest { 
+  filter: brightness(0.98); 
+}
+
+.vote-button {
+  width: 100%;
+  background-color: #00ffc2;
+  color: #1a1a1a;
+  border: none;
+  padding: 12px;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.vote-button:hover:not(:disabled) {
+  background-color: #00d9a3;
+}
+
+.vote-button:disabled {
+  background-color: #6c757d;
+  color: white;
+  cursor: not-allowed;
+}
+
+.voted-info {
+  text-align: center;
+  color: #00b590;
+  font-weight: 500;
+  padding: 10px;
+  background-color: rgba(0, 255, 194, 0.1);
+  border-radius: 8px;
+  margin-bottom: 10px;
+}
+
+.poll-stats {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #666;
+  font-size: 14px;
+  margin-top: 10px;
+}
+
+.filter-toggle-btn {
+  background: none;
+  border: 1px solid #00b590;
+  color: #00b590;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.filter-toggle-btn:hover {
+  background-color: #00b590;
+  color: white;
+}
+
+.demographic-filters {
+  margin-top: 15px;
+  padding: 15px;
+  background-color: #f8f9fa;
+  border-radius: 8px;
+}
+
+.filter-section {
+  margin-bottom: 15px;
+}
+
+.filter-section:last-child {
+  margin-bottom: 0;
+}
+
+.filter-label {
+  display: block;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 8px;
+  font-size: 14px;
+}
+
+.filter-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.filter-btn {
+  padding: 6px 14px;
+  border: 1px solid #dee2e6;
+  background-color: white;
+  color: #495057;
+  border-radius: 16px;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.filter-btn:hover {
+  border-color: #00b590;
+  color: #00b590;
+}
+
+.filter-btn.active {
+  background-color: #00b590;
+  color: white;
+  border-color: #00b590;
+}
+
+.share-poll-btn {
+  background: none;
+  border: 1px solid #1d9bf0;
+  color: #1d9bf0;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.share-poll-btn:hover {
+  background-color: #1d9bf0;
+  color: white;
+}
+
+.comment-toggle-btn {
+  background: none;
+  border: 1px solid #00b590;
+  color: #00b590;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.comment-toggle-btn:hover {
+  background-color: #00b590;
+  color: white;
+}
+
+/* Vertical Bar Chart Styles */
+.chart-view {
+  padding: 20px 0;
+}
+
+.vertical-bar-chart {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.chart-bars {
+  display: flex;
+  justify-content: space-around;
+  align-items: flex-end;
+  width: 100%;
+  height: 200px;
+  padding: 0 10px;
+  margin-bottom: 10px;
+}
+
+.chart-column {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+  max-width: 120px;
+}
+
+.bar-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  height: 100%;
+  width: 100%;
+}
+
+.vertical-bar {
+  width: 60%;
+  border-radius: 5px 5px 0 0;
+  transition: height 0.5s ease;
+  min-height: 20px;
+  position: relative;
+}
+
+.vertical-bar.user-voted {
+  border: 2px solid #00ffc2;
+}
+
+.bar-percentage {
+  font-size: 13px;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 5px;
+}
+
+.bar-label {
+  margin-top: 10px;
+  font-size: 14px;
+  color: #333;
+  text-align: center;
+  word-wrap: break-word;
+  word-break: break-word;
+  overflow-wrap: break-word;
+  white-space: pre-wrap;
+  max-width: 100%;
+  padding: 0 5px;
+}
+
+.bar-votes {
+  font-size: 12px;
+  color: #666;
+  margin-top: 5px;
+}
+
+/* DIŞ KUTUYU SÖNDÜR — sadece poll bileşeninde */
+.poll-item .poll-options .poll-option{
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  border-radius: 0 !important;
+  margin-bottom: 10px; /* satırlar arası boşluk */
+}
+
+.poll-item .poll-options .poll-option > .option-result{
+  position: relative;
+  height: 40px;
+  width: 100%;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  border-radius: 0 !important;
+}
+
+/* Metin satırı sadece üstte dursun; arka planı olmasın */
+.poll-item .poll-options .option-info{
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 100%;
+  padding: 0 12px;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+/* Barın tamamı gri; dolu kısım onun üstünde */
+.poll-item .poll-options .option-bar{
+  position: absolute;
+  inset: 0;               /* top/left/right/bottom:0 */
+  background: #f0f0f0;    /* iç gri */
+  border-radius: 8px;
+  overflow: hidden;
+  border: 0;
+  box-shadow: none;
+}
+
+/* DOLU KISIM: en yüksek yeşil, diğerleri sarı */
+.poll-item .poll-options .option-fill{
+  position: absolute;
+  top: 0; left: 0; height: 100%;
+  transition: width .5s ease;
+  border-radius: 8px 0 0 8px;
+}
+.poll-item .poll-options .option-fill.highest{ background:#00ffc2; }
+.poll-item .poll-options .option-fill.not-highest{ background:#ffc107; }
+
+/* (Oy verme modundaki label için de dış çerçeveyi kapat) */
+.poll-item .poll-options .option-label{
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+}
+.option-label:hover{ background: transparent !important; }

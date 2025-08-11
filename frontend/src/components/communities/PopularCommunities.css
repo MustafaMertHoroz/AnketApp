@@ -1,0 +1,80 @@
+.popular-communities-widget {
+  background-color: #f8f9fa;
+  border-radius: 16px;
+  padding: 20px;
+  margin-bottom: 20px;
+}
+
+.widget-title {
+  font-size: 20px;
+  font-weight: 700;
+  color: #0f1419;
+  margin: 0 0 20px 0;
+}
+
+.communities-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.community-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px;
+  background-color: white;
+  border-radius: 12px;
+  transition: all 0.2s;
+  cursor: pointer;
+}
+
+.community-item:hover {
+  background-color: #f0f0f0;
+  transform: translateX(4px);
+}
+
+.community-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.community-icon {
+  font-size: 24px;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #e8f5f2;
+  border-radius: 50%;
+}
+
+.community-name {
+  font-size: 15px;
+  font-weight: 600;
+  color: #0f1419;
+  margin-bottom: 2px;
+}
+
+.community-members {
+  font-size: 13px;
+  color: #536471;
+}
+
+.view-all-link {
+  display: block;
+  text-align: center;
+  color: #00b590;
+  font-weight: 600;
+  text-decoration: none;
+  margin-top: 16px;
+  padding: 12px;
+  border-radius: 8px;
+  transition: background-color 0.2s;
+}
+
+.view-all-link:hover {
+  background-color: rgba(0, 181, 144, 0.1);
+}

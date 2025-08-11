@@ -1,0 +1,16 @@
+.post-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.no-posts {
+  text-align: center;
+  padding: 40px 20px;
+  color: #6c757d;
+}
+
+.no-posts p {
+  margin: 0;
+  font-size: 18px;
+}

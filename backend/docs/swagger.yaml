@@ -1,0 +1,935 @@
+basePath: /
+definitions:
+  models.Attribute:
+    properties:
+      category:
+        $ref: '#/definitions/models.AttributeCategory'
+      category_id:
+        type: integer
+      color:
+        type: string
+      created_at:
+        type: string
+      icon:
+        type: string
+      id:
+        type: integer
+      name:
+        type: string
+      updated_at:
+        type: string
+    type: object
+  models.AttributeCategory:
+    properties:
+      attributes:
+        items:
+          $ref: '#/definitions/models.Attribute'
+        type: array
+      created_at:
+        type: string
+      id:
+        type: integer
+      name:
+        type: string
+      type:
+        description: '"profession", "age", etc.'
+        type: string
+      updated_at:
+        type: string
+    type: object
+  models.Community:
+    properties:
+      created_at:
+        type: string
+      description:
+        type: string
+      id:
+        type: integer
+      is_private:
+        type: boolean
+      members:
+        items:
+          $ref: '#/definitions/models.CommunityMember'
+        type: array
+      name:
+        type: string
+      owner:
+        $ref: '#/definitions/models.User'
+      owner_id:
+        type: integer
+      updated_at:
+        type: string
+    type: object
+  models.CommunityMember:
+    properties:
+      community:
+        $ref: '#/definitions/models.Community'
+      community_id:
+        type: integer
+      id:
+        type: integer
+      joined_at:
+        type: string
+      role:
+        description: owner, moderator, member
+        type: string
+      user:
+        $ref: '#/definitions/models.User'
+      user_id:
+        type: integer
+    type: object
+  models.CreatePollRequest:
+    properties:
+      community_id:
+        type: integer
+      image_url:
+        type: string
+      is_private:
+        type: boolean
+      options:
+        items:
+          type: string
+        maxItems: 6
+        minItems: 2
+        type: array
+      question:
+        maxLength: 280
+        minLength: 1
+        type: string
+    required:
+    - options
+    - question
+    type: object
+  models.CreatePostRequest:
+    properties:
+      community_id:
+        type: integer
+      content:
+        maxLength: 280
+        type: string
+      image_url:
+        type: string
+    type: object
+  models.Follow:
+    properties:
+      created_at:
+        type: string
+      follower:
+        $ref: '#/definitions/models.User'
+      follower_id:
+        type: integer
+      following:
+        $ref: '#/definitions/models.User'
+      following_id:
+        type: integer
+      id:
+        type: integer
+    type: object
+  models.Like:
+    properties:
+      created_at:
+        type: string
+      id:
+        type: integer
+      post:
+        $ref: '#/definitions/models.Post'
+      post_id:
+        type: integer
+      user:
+        $ref: '#/definitions/models.User'
+      user_id:
+        type: integer
+    type: object
+  models.LoginRequest:
+    properties:
+      username:
+        type: string
+    required:
+    - username
+    type: object
+  models.LoginResponse:
+    properties:
+      has_set_attributes:
+        type: boolean
+      message:
+        type: string
+      success:
+        type: boolean
+      user:
+        $ref: '#/definitions/models.User'
+    type: object
+  models.Poll:
+    properties:
+      community:
+        $ref: '#/definitions/models.Community'
+      community_id:
+        type: integer
+      created_at:
+        type: string
+      id:
+        type: integer
+      image_url:
+        type: string
+      is_private:
+        type: boolean
+      options:
+        items:
+          $ref: '#/definitions/models.PollOption'
+        type: array
+      question:
+        type: string
+      share_link:
+        type: string
+      updated_at:
+        type: string
+      user:
+        $ref: '#/definitions/models.User'
+      user_id:
+        type: integer
+    type: object
+  models.PollListResponse:
+    properties:
+      polls:
+        items:
+          $ref: '#/definitions/models.PollResponse'
+        type: array
+      total:
+        type: integer
+    type: object
+  models.PollOption:
+    properties:
+      created_at:
+        type: string
+      id:
+        type: integer
+      poll_id:
+        type: integer
+      text:
+        type: string
+      vote_count:
+        type: integer
+    type: object
+  models.PollOptionResponse:
+    properties:
+      id:
+        type: integer
+      percentage:
+        type: number
+      text:
+        type: string
+      user_voted:
+        type: boolean
+      vote_count:
+        type: integer
+    type: object
+  models.PollResponse:
+    properties:
+      created_at:
+        type: string
+      id:
+        type: integer
+      image_url:
+        type: string
+      is_private:
+        type: boolean
+      options:
+        items:
+          $ref: '#/definitions/models.PollOptionResponse'
+        type: array
+      question:
+        type: string
+      share_link:
+        type: string
+      user_avatar:
+        type: string
+      user_id:
+        type: integer
+      user_vote_id:
+        type: integer
+      user_voted:
+        type: boolean
+      username:
+        type: string
+    type: object
+  models.Post:
+    properties:
+      community:
+        $ref: '#/definitions/models.Community'
+      community_id:
+        type: integer
+      content:
+        type: string
+      created_at:
+        type: string
+      id:
+        type: integer
+      image_url:
+        type: string
+      is_liked_by_user:
+        type: boolean
+      is_retweeted_by_user:
+        type: boolean
+      like_count:
+        type: integer
+      likes:
+        items:
+          $ref: '#/definitions/models.Like'
+        type: array
+      original_post:
+        $ref: '#/definitions/models.Post'
+      original_post_id:
+        type: integer
+      quote_content:
+        type: string
+      retweet_count:
+        type: integer
+      updated_at:
+        type: string
+      user:
+        $ref: '#/definitions/models.User'
+      user_id:
+        type: integer
+    type: object
+  models.PostListResponse:
+    properties:
+      posts:
+        items:
+          $ref: '#/definitions/models.PostResponse'
+        type: array
+      total:
+        type: integer
+    type: object
+  models.PostResponse:
+    properties:
+      community_id:
+        type: integer
+      community_name:
+        type: string
+      content:
+        type: string
+      created_at:
+        type: string
+      id:
+        type: integer
+      image_url:
+        type: string
+      is_liked_by_user:
+        type: boolean
+      is_retweeted_by_user:
+        type: boolean
+      like_count:
+        type: integer
+      original_post:
+        $ref: '#/definitions/models.PostResponse'
+      quote_content:
+        type: string
+      retweet_count:
+        type: integer
+      user_avatar_url:
+        type: string
+      user_id:
+        type: integer
+      username:
+        type: string
+    type: object
+  models.RegisterRequest:
+    properties:
+      birth_date:
+        type: string
+      gender:
+        enum:
+        - male
+        - female
+        - other
+        type: string
+      username:
+        type: string
+    required:
+    - birth_date
+    - gender
+    - username
+    type: object
+  models.RegisterResponse:
+    properties:
+      message:
+        type: string
+      success:
+        type: boolean
+      user:
+        $ref: '#/definitions/models.User'
+    type: object
+  models.User:
+    properties:
+      attributes:
+        items:
+          $ref: '#/definitions/models.UserAttribute'
+        type: array
+      avatar_url:
+        type: string
+      bio:
+        type: string
+      birth_date:
+        type: string
+      created_at:
+        type: string
+      followers:
+        items:
+          $ref: '#/definitions/models.Follow'
+        type: array
+      following:
+        items:
+          $ref: '#/definitions/models.Follow'
+        type: array
+      gender:
+        type: string
+      has_set_attributes:
+        type: boolean
+      id:
+        type: integer
+      likes:
+        items:
+          $ref: '#/definitions/models.Like'
+        type: array
+      polls:
+        items:
+          $ref: '#/definitions/models.Poll'
+        type: array
+      posts:
+        items:
+          $ref: '#/definitions/models.Post'
+        type: array
+      profile_privacy:
+        type: string
+      updated_at:
+        type: string
+      username:
+        type: string
+    type: object
+  models.UserAttribute:
+    properties:
+      attribute:
+        $ref: '#/definitions/models.Attribute'
+      attribute_id:
+        type: integer
+      category:
+        $ref: '#/definitions/models.AttributeCategory'
+      category_id:
+        type: integer
+      created_at:
+        type: string
+      id:
+        type: integer
+      updated_at:
+        type: string
+      user:
+        $ref: '#/definitions/models.User'
+      user_id:
+        type: integer
+    type: object
+  models.VoteRequest:
+    properties:
+      option_id:
+        type: integer
+    required:
+    - option_id
+    type: object
+host: localhost:8080
+info:
+  contact:
+    email: support@swagger.io
+    name: API Support
+    url: http://www.swagger.io/support
+  description: This is a social media application backend API.
+  license:
+    name: Apache 2.0
+    url: http://www.apache.org/licenses/LICENSE-2.0.html
+  termsOfService: http://swagger.io/terms/
+  title: Social Media API
+  version: "1.0"
+paths:
+  /api/v1/auth/login:
+    post:
+      consumes:
+      - application/json
+      description: Login user with username only
+      parameters:
+      - description: Login credentials
+        in: body
+        name: login
+        required: true
+        schema:
+          $ref: '#/definitions/models.LoginRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/models.LoginResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/models.LoginResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/models.LoginResponse'
+      summary: Login with username
+      tags:
+      - auth
+  /api/v1/auth/register:
+    post:
+      consumes:
+      - application/json
+      description: Register a new user with username only
+      parameters:
+      - description: Registration data
+        in: body
+        name: register
+        required: true
+        schema:
+          $ref: '#/definitions/models.RegisterRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/models.RegisterResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/models.RegisterResponse'
+      summary: Register new user
+      tags:
+      - auth
+  /api/v1/polls:
+    get:
+      consumes:
+      - application/json
+      description: Get all polls with pagination
+      parameters:
+      - description: Username for checking votes
+        in: header
+        name: username
+        type: string
+      - default: 1
+        description: Page number
+        in: query
+        name: page
+        type: integer
+      - default: 20
+        description: Items per page
+        in: query
+        name: limit
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/models.PollListResponse'
+      summary: Get all polls
+      tags:
+      - polls
+    post:
+      consumes:
+      - application/json
+      description: Create a new poll with question and options
+      parameters:
+      - description: Username
+        in: header
+        name: username
+        required: true
+        type: string
+      - description: Poll data
+        in: body
+        name: poll
+        required: true
+        schema:
+          $ref: '#/definitions/models.CreatePollRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/models.PollResponse'
+        "400":
+          description: Bad Request
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "401":
+          description: Unauthorized
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      summary: Create a new poll
+      tags:
+      - polls
+  /api/v1/polls/{id}/demographic:
+    get:
+      consumes:
+      - application/json
+      description: Get poll results filtered by gender and/or age range
+      parameters:
+      - description: Poll ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: Gender filter (male, female, other)
+        in: query
+        name: gender
+        type: string
+      - description: Minimum age
+        in: query
+        name: age_min
+        type: integer
+      - description: Maximum age
+        in: query
+        name: age_max
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/models.PollResponse'
+      summary: Get poll results filtered by demographic
+      tags:
+      - polls
+  /api/v1/polls/{id}/vote:
+    post:
+      consumes:
+      - application/json
+      description: Vote for an option in a poll
+      parameters:
+      - description: Username
+        in: header
+        name: username
+        required: true
+        type: string
+      - description: Poll ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: Vote data
+        in: body
+        name: vote
+        required: true
+        schema:
+          $ref: '#/definitions/models.VoteRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/models.PollResponse'
+        "400":
+          description: Bad Request
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "401":
+          description: Unauthorized
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "404":
+          description: Not Found
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      summary: Vote on a poll
+      tags:
+      - polls
+  /api/v1/polls/popular:
+    get:
+      description: Get popular polls based on vote count, excluding user's already
+        voted polls
+      parameters:
+      - description: Username
+        in: header
+        name: username
+        type: string
+      - description: Number of polls to return (default 10)
+        in: query
+        name: limit
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/models.PollResponse'
+            type: array
+      summary: Get popular polls for serial viewing
+      tags:
+      - polls
+  /api/v1/polls/share/{shareLink}:
+    get:
+      consumes:
+      - application/json
+      description: Get a private poll using its share link
+      parameters:
+      - description: Share link
+        in: path
+        name: shareLink
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/models.PollResponse'
+        "404":
+          description: Not Found
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      summary: Get poll by share link
+      tags:
+      - polls
+  /api/v1/polls/upload-image:
+    post:
+      consumes:
+      - multipart/form-data
+      description: Upload an image that can be attached to a poll
+      parameters:
+      - description: Username
+        in: header
+        name: X-Username
+        required: true
+        type: string
+      - description: Image file
+        in: formData
+        name: image
+        required: true
+        type: file
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "400":
+          description: Bad Request
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "401":
+          description: Unauthorized
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      summary: Upload image for poll
+      tags:
+      - polls
+  /api/v1/polls/user/{username}:
+    get:
+      consumes:
+      - application/json
+      description: Get all polls from a specific user
+      parameters:
+      - description: Username
+        in: path
+        name: username
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/models.PollListResponse'
+      summary: Get polls by user
+      tags:
+      - polls
+  /api/v1/posts:
+    get:
+      consumes:
+      - application/json
+      description: Get all posts with pagination
+      parameters:
+      - default: 1
+        description: Page number
+        in: query
+        name: page
+        type: integer
+      - default: 20
+        description: Items per page
+        in: query
+        name: limit
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/models.PostListResponse'
+      summary: Get all posts
+      tags:
+      - posts
+    post:
+      consumes:
+      - application/json
+      description: Create a new post for the authenticated user
+      parameters:
+      - description: Username
+        in: header
+        name: username
+        required: true
+        type: string
+      - description: Post content
+        in: body
+        name: post
+        required: true
+        schema:
+          $ref: '#/definitions/models.CreatePostRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/models.PostResponse'
+        "400":
+          description: Bad Request
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "401":
+          description: Unauthorized
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      summary: Create a new post
+      tags:
+      - posts
+  /api/v1/posts/{id}:
+    delete:
+      consumes:
+      - application/json
+      description: Delete a post by ID (only owner can delete)
+      parameters:
+      - description: Username
+        in: header
+        name: username
+        required: true
+        type: string
+      - description: Post ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "401":
+          description: Unauthorized
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "404":
+          description: Not Found
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      summary: Delete a post
+      tags:
+      - posts
+  /api/v1/posts/upload-image:
+    post:
+      consumes:
+      - multipart/form-data
+      description: Upload an image that can be attached to a post
+      parameters:
+      - description: Username
+        in: header
+        name: X-Username
+        required: true
+        type: string
+      - description: Image file
+        in: formData
+        name: image
+        required: true
+        type: file
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "400":
+          description: Bad Request
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "401":
+          description: Unauthorized
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      summary: Upload image for post
+      tags:
+      - posts
+  /api/v1/posts/user/{username}:
+    get:
+      consumes:
+      - application/json
+      description: Get all posts from a specific user
+      parameters:
+      - description: Username
+        in: path
+        name: username
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/models.PostListResponse'
+      summary: Get posts by user
+      tags:
+      - posts
+swagger: "2.0"

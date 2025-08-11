@@ -1,0 +1,162 @@
+.community-detail-container {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.community-header {
+  background: white;
+  border-radius: 10px;
+  padding: 30px;
+  margin-bottom: 20px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.community-info h1 {
+  font-size: 32px;
+  margin: 0 0 10px 0;
+  color: #333;
+}
+
+.community-info p {
+  font-size: 18px;
+  color: #666;
+  margin: 0 0 20px 0;
+  line-height: 1.5;
+}
+
+.community-stats {
+  display: flex;
+  gap: 30px;
+  font-size: 16px;
+  color: #999;
+}
+
+.community-actions {
+  flex-shrink: 0;
+}
+
+.join-btn, .leave-btn {
+  background-color: #00ffc2;
+  color: #1a1a1a;
+  border: none;
+  padding: 12px 30px;
+  border-radius: 25px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.join-btn:hover {
+  background-color: #00d9a3;
+}
+
+.leave-btn {
+  background-color: #e0e0e0;
+  color: #666;
+}
+
+.leave-btn:hover {
+  background-color: #d0d0d0;
+}
+
+.community-tabs {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+  background: white;
+  border-radius: 10px;
+  padding: 10px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.tab {
+  background: none;
+  border: none;
+  padding: 10px 20px;
+  font-size: 16px;
+  font-weight: 500;
+  cursor: pointer;
+  border-radius: 8px;
+  transition: background-color 0.2s;
+}
+
+.tab:hover {
+  background-color: #f0f0f0;
+}
+
+.tab.active {
+  background-color: #00ffc2;
+  color: #1a1a1a;
+  font-weight: 600;
+}
+
+.community-content {
+  background: transparent;
+}
+
+.create-section {
+  margin-bottom: 20px;
+}
+
+.content-feed {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.community-about {
+  background: white;
+  border-radius: 10px;
+  padding: 30px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.about-section {
+  margin-bottom: 30px;
+}
+
+.about-section:last-child {
+  margin-bottom: 0;
+}
+
+.about-section h3 {
+  font-size: 20px;
+  margin: 0 0 15px 0;
+  color: #333;
+}
+
+.about-section p {
+  font-size: 16px;
+  color: #666;
+  line-height: 1.6;
+  margin: 10px 0;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 60px 20px;
+  color: #666;
+  background: white;
+  border-radius: 10px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.empty-state p {
+  font-size: 18px;
+  margin: 10px 0;
+}
+
+.loading, .error {
+  text-align: center;
+  padding: 40px;
+  font-size: 18px;
+}
+
+.error {
+  color: #dc3545;
+}

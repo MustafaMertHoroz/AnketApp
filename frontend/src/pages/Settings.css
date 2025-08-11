@@ -1,0 +1,210 @@
+.settings-container {
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 30px 20px;
+}
+
+.settings-loading {
+  text-align: center;
+  padding: 40px;
+  color: #666;
+  font-size: 18px;
+}
+
+.settings-title {
+  font-size: 32px;
+  color: #0f1419;
+  margin-bottom: 40px;
+}
+
+.settings-section {
+  background: white;
+  border-radius: 16px;
+  padding: 30px;
+  margin-bottom: 30px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.section-title {
+  font-size: 22px;
+  color: #0f1419;
+  margin-bottom: 25px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid #e1e8ed;
+}
+
+.setting-item {
+  margin-bottom: 30px;
+}
+
+.setting-item:last-child {
+  margin-bottom: 0;
+}
+
+.setting-info {
+  margin-bottom: 20px;
+}
+
+.setting-info h3 {
+  font-size: 18px;
+  color: #0f1419;
+  margin-bottom: 8px;
+}
+
+.setting-info p {
+  font-size: 14px;
+  color: #536471;
+  margin: 0;
+}
+
+.privacy-options {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.privacy-option {
+  display: flex;
+  align-items: center;
+  padding: 16px;
+  border: 2px solid #e1e8ed;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.privacy-option:hover {
+  border-color: #00b590;
+  background-color: #f8fffe;
+}
+
+.privacy-option input[type="radio"] {
+  position: absolute;
+  opacity: 0;
+}
+
+.privacy-option input[type="radio"]:checked + .option-content {
+  color: #00b590;
+}
+
+.privacy-option input[type="radio"]:checked ~ .option-content::before {
+  content: '✓';
+  position: absolute;
+  right: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 20px;
+  color: #00b590;
+}
+
+.option-content {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  width: 100%;
+  position: relative;
+}
+
+.option-icon {
+  font-size: 28px;
+  width: 50px;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #f0f0f0;
+  border-radius: 12px;
+}
+
+.privacy-option input[type="radio"]:checked ~ .option-content .option-icon {
+  background-color: #e8f5f2;
+}
+
+.option-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: #0f1419;
+  margin-bottom: 4px;
+}
+
+.option-description {
+  font-size: 14px;
+  color: #536471;
+}
+
+.message {
+  padding: 15px 20px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  font-size: 15px;
+  text-align: center;
+}
+
+.message.success {
+  background-color: #d4edda;
+  color: #155724;
+  border: 1px solid #c3e6cb;
+}
+
+.message.error {
+  background-color: #f8d7da;
+  color: #721c24;
+  border: 1px solid #f5c6cb;
+}
+
+.settings-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 30px;
+}
+
+.save-button {
+  background-color: #00ffc2;
+  color: #1a1a1a;
+  border: none;
+  padding: 14px 32px;
+  border-radius: 24px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.save-button:hover:not(:disabled) {
+  background-color: #00d9a3;
+  transform: translateY(-1px);
+}
+
+.save-button:disabled {
+  background-color: #6c757d;
+  color: white;
+  cursor: not-allowed;
+}
+
+@media (max-width: 640px) {
+  .settings-container {
+    padding: 20px 15px;
+  }
+
+  .settings-section {
+    padding: 20px;
+  }
+
+  .privacy-option {
+    padding: 12px;
+  }
+
+  .option-icon {
+    width: 40px;
+    height: 40px;
+    font-size: 24px;
+  }
+
+  .option-title {
+    font-size: 15px;
+  }
+
+  .option-description {
+    font-size: 13px;
+  }
+}

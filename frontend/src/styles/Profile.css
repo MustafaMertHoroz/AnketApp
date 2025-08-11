@@ -1,0 +1,502 @@
+.profile-container {
+  max-width: 600px;
+  margin: 0 auto;
+  background-color: #fff;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.privacy-notice {
+  background-color: #f7f9fa;
+  padding: 12px 20px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-bottom: 1px solid #e1e8ed;
+  font-size: 14px;
+  color: #536471;
+}
+
+.privacy-notice .privacy-icon {
+  font-size: 16px;
+}
+
+.profile-loading,
+.profile-not-found {
+  text-align: center;
+  padding: 50px;
+  font-size: 16px;
+  color: #536471;
+}
+
+.profile-header {
+  position: relative;
+}
+
+.profile-cover {
+  height: 200px;
+  background: linear-gradient(to right, #00b590, #008f72);
+}
+
+.profile-info {
+  padding: 0 20px 20px;
+  position: relative;
+  margin-top: -30px;
+}
+
+.profile-avatar-section {
+  position: absolute;
+  top: -50px;
+}
+
+.avatar-upload-btn {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 8px 20px;
+  background-color: #00ffc2;
+  color: #1a1a1a;
+  border-radius: 20px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s;
+  text-align: center;
+}
+
+.avatar-upload-btn:hover {
+  background-color: #00d9a3;
+}
+
+.avatar-upload-btn.initial-upload {
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+  background-color: rgba(0, 0, 0, 0.7);
+  color: white;
+  padding: 6px 16px;
+  font-size: 13px;
+}
+
+.avatar-upload-btn.initial-upload:hover {
+  background-color: rgba(0, 0, 0, 0.9);
+}
+
+.avatar-edit-container {
+  position: relative;
+  display: inline-block;
+}
+
+.profile-avatar-container {
+  position: relative;
+  display: inline-block;
+  left: 20px;
+}
+
+.profile-avatar {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  border: 4px solid #fff;
+  background-color: #e1e8ed;
+  object-fit: cover;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.avatar-edit-container {
+  position: relative;
+  display: inline-block;
+}
+
+.avatar-upload-btn {
+  position: absolute;
+  bottom: 5px;
+  right: 5px;
+  background-color: #00b590;
+  color: white;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+  white-space: nowrap;
+}
+
+.avatar-upload-btn:hover {
+  background-color: #008f72;
+}
+
+.profile-details {
+  margin-top: 80px;
+  padding-left: 140px;
+}
+
+.profile-name-section {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 15px;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.profile-username {
+  font-size: 20px;
+  font-weight: 700;
+  color: #0f1419;
+  margin: 0;
+}
+
+.edit-profile-btn {
+  padding: 8px 16px;
+  border: 1px solid #cfd9de;
+  border-radius: 20px;
+  background-color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.edit-profile-btn:hover {
+  background-color: #f7f9f9;
+}
+
+.follow-btn {
+  padding: 8px 24px;
+  border-radius: 20px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  background-color: #0f1419;
+  color: white;
+  border: 1px solid #0f1419;
+}
+
+.follow-btn:hover {
+  background-color: #272c30;
+}
+
+.follow-btn.following {
+  background-color: transparent;
+  color: #0f1419;
+  border: 1px solid #cfd9de;
+}
+
+.follow-btn.following:hover {
+  background-color: #fef2f2;
+  color: #dc2626;
+  border-color: #fecaca;
+}
+
+.profile-bio {
+  margin: 10px 0 15px;
+  color: #0f1419;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.bio-edit-section {
+  margin: 10px 0;
+}
+
+.bio-textarea {
+  width: 100%;
+  min-height: 80px;
+  padding: 10px;
+  border: 1px solid #cfd9de;
+  border-radius: 8px;
+  font-size: 15px;
+  resize: vertical;
+  font-family: inherit;
+}
+
+.bio-textarea:focus {
+  outline: none;
+  border-color: #00b590;
+}
+
+.edit-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.save-btn,
+.cancel-btn {
+  padding: 8px 20px;
+  border-radius: 20px;
+  border: none;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.save-btn {
+  background-color: #0f1419;
+  color: white;
+}
+
+.save-btn:hover {
+  background-color: #272c30;
+}
+
+.cancel-btn {
+  background-color: #fff;
+  color: #0f1419;
+  border: 1px solid #cfd9de;
+}
+
+.cancel-btn:hover {
+  background-color: #f7f9f9;
+}
+
+.profile-stats {
+  display: flex;
+  gap: 20px;
+  margin-top: 15px;
+  flex-wrap: wrap;
+}
+
+.stat-item {
+  display: flex;
+  gap: 5px;
+  align-items: baseline;
+}
+
+.stat-value {
+  font-weight: 700;
+  color: #0f1419;
+}
+
+.stat-label {
+  color: #536471;
+  font-size: 14px;
+}
+
+.profile-content {
+  border-top: 1px solid #eff3f4;
+}
+
+.profile-tabs {
+  display: flex;
+  border-bottom: 1px solid #eff3f4;
+}
+
+.tab-btn {
+  flex: 1;
+  padding: 16px;
+  background-color: transparent;
+  border: none;
+  font-size: 15px;
+  font-weight: 500;
+  color: #536471;
+  cursor: pointer;
+  position: relative;
+  transition: background-color 0.2s;
+}
+
+.tab-btn:hover {
+  background-color: rgba(15, 20, 25, 0.04);
+}
+
+.tab-btn.active {
+  color: #0f1419;
+  font-weight: 700;
+}
+
+.tab-btn.active::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60px;
+  height: 4px;
+  background-color: #00b590;
+  border-radius: 2px;
+}
+
+.tab-content {
+  min-height: 300px;
+}
+
+.profile-personal-info {
+  display: flex;
+  gap: 20px;
+  margin-top: 12px;
+  margin-bottom: 12px;
+}
+
+.info-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #536471;
+  font-size: 15px;
+}
+
+.info-icon {
+  font-size: 18px;
+}
+
+.info-text {
+  font-weight: 500;
+}
+
+.profile-attributes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 15px;
+  align-items: center;
+}
+
+.attribute-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  border-radius: 20px;
+  border: 2px solid;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.badge-icon {
+  font-size: 18px;
+}
+
+.badge-text {
+  color: #0f1419;
+}
+
+.edit-attributes-btn {
+  padding: 8px 16px;
+  background: transparent;
+  border: 2px dashed #cfd9de;
+  border-radius: 20px;
+  color: #536471;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.edit-attributes-btn:hover {
+  border-color: #00b590;
+  color: #00b590;
+  background-color: rgba(0, 181, 144, 0.05);
+}
+
+.no-attributes-section {
+  margin-top: 20px;
+  text-align: center;
+  padding: 30px;
+  background-color: #f7f9f9;
+  border-radius: 16px;
+  border: 2px dashed #e1e8ed;
+}
+
+.no-attributes-text {
+  color: #536471;
+  font-size: 16px;
+  margin-bottom: 20px;
+  font-weight: 500;
+}
+
+.define-yourself-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 24px;
+  background: linear-gradient(135deg, #00b590 0%, #00d4aa 100%);
+  color: white;
+  border: none;
+  border-radius: 30px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s;
+  box-shadow: 0 4px 15px rgba(0, 181, 144, 0.2);
+}
+
+.define-yourself-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0, 181, 144, 0.3);
+  background: linear-gradient(135deg, #00a080 0%, #00c49a 100%);
+}
+
+.define-yourself-btn .btn-icon {
+  font-size: 20px;
+}
+
+@media (max-width: 768px) {
+  .profile-details {
+    margin-top: 60px;
+    padding-left: 0;
+  }
+
+  .profile-avatar-section {
+    position: static;
+    margin-bottom: 20px;
+    text-align: center;
+  }
+
+  .profile-info {
+    text-align: center;
+    margin-top: -50px;
+  }
+
+  .profile-name-section {
+    justify-content: center;
+  }
+
+  .profile-attributes {
+    justify-content: center;
+  }
+}
+
+.profile-loading,
+.profile-not-found {
+  text-align: center;
+  padding: 50px;
+  font-size: 16px;
+  color: #666;
+}
+
+.profile-privacy-error {
+  text-align: center;
+  padding: 100px 20px;
+  max-width: 400px;
+  margin: 0 auto;
+}
+
+.privacy-icon {
+  font-size: 64px;
+  margin-bottom: 20px;
+}
+
+.profile-privacy-error h2 {
+  font-size: 24px;
+  color: #0f1419;
+  margin-bottom: 30px;
+}
+
+.follow-to-view-btn {
+  background-color: #0f1419;
+  color: white;
+  border: none;
+  padding: 12px 32px;
+  border-radius: 24px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.follow-to-view-btn:hover {
+  background-color: #272c30;
+}

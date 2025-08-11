@@ -1,0 +1,122 @@
+.community-item {
+  background-color: #fff;
+  border: 1px solid #e1e8ed;
+  border-radius: 12px;
+  padding: 20px;
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+
+.community-item:hover {
+  border-color: #8899a6;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.community-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.community-link {
+  text-decoration: none;
+  flex: 1;
+}
+
+.community-name {
+  font-size: 18px;
+  font-weight: 700;
+  color: #1a1a1a;
+  margin: 0;
+  transition: color 0.2s ease;
+}
+
+.community-link:hover .community-name {
+  color: #00b590;
+}
+
+.private-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 12px;
+  background-color: #f7f9fa;
+  border-radius: 20px;
+  font-size: 13px;
+  color: #536471;
+  font-weight: 500;
+}
+
+.community-description {
+  font-size: 15px;
+  color: #536471;
+  line-height: 1.5;
+  margin: 0 0 16px 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.community-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.community-stats {
+  display: flex;
+  gap: 20px;
+}
+
+.stat-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  color: #536471;
+}
+
+.stat-icon {
+  font-size: 16px;
+}
+
+.stat-value {
+  font-weight: 500;
+}
+
+.join-toggle-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 20px;
+  border-radius: 20px;
+  font-size: 14px;
+  font-weight: 600;
+  border: 1px solid #00b590;
+  background-color: #fff;
+  color: #00b590;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.join-toggle-btn:hover {
+  background-color: #00b590;
+  color: white;
+  transform: translateY(-1px);
+}
+
+.join-toggle-btn.member {
+  background-color: #00b590;
+  color: white;
+}
+
+.join-toggle-btn.member:hover {
+  background-color: #e74c3c;
+  border-color: #e74c3c;
+}
+
+.join-toggle-btn .btn-icon {
+  font-size: 16px;
+}

@@ -1,0 +1,147 @@
+.home-container {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+  padding: 30px 20px;
+  max-width: 1300px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: center;
+}
+
+.home-layout {
+  display: grid;
+  grid-template-columns: 750px 330px;
+  gap: 35px;
+  align-items: start;
+  width: 100%;
+  max-width: 1300px;
+  padding-left: 140px;
+}
+
+.main-feed {
+  width: 100%;
+  max-width: 750px;
+}
+
+.sidebar-content {
+  position: sticky;
+  top: 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.search-section {
+  background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+  padding: 15px;
+  border-radius: 10px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.search-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.search-input {
+  width: 100%;
+  padding: 10px 40px 10px 15px;
+  border: 1px solid #e1e8ed;
+  border-radius: 25px;
+  font-size: 14px;
+  transition: all 0.2s;
+}
+
+.search-input:focus {
+  outline: none;
+  border-color: #00b590;
+  box-shadow: 0 0 0 3px rgba(0, 181, 144, 0.1);
+}
+
+.search-input::placeholder {
+  color: #6c757d;
+}
+
+.search-button {
+  position: absolute;
+  right: 5px;
+  background: #00b590;
+  border: none;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 16px;
+  transition: all 0.2s;
+}
+
+.search-button:hover {
+  background: #008f72;
+  transform: scale(1.05);
+}
+
+.home-content {
+  max-width: 750px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.page-title {
+  color: #00b590;
+  font-size: 32px;
+  margin-bottom: 30px;
+  text-align: center;
+}
+
+.loading {
+  text-align: center;
+  padding: 40px;
+  color: #6c757d;
+  font-size: 18px;
+}
+
+.error-message {
+  background-color: #f8d7da;
+  color: #721c24;
+  padding: 15px;
+  border-radius: 8px;
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.create-section {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.content-feed {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+@media (max-width: 768px) {
+  .home-container {
+    padding: 20px 10px;
+  }
+  
+  .home-layout {
+    grid-template-columns: 1fr;
+  }
+  
+  .sidebar-content {
+    position: static;
+    order: -1;
+    margin-bottom: 20px;
+  }
+  
+  .page-title {
+    font-size: 28px;
+  }
+}

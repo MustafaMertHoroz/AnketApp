@@ -1,0 +1,29 @@
+.community-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.empty-communities {
+  text-align: center;
+  padding: 60px 20px;
+  background-color: #f7f9fa;
+  border-radius: 16px;
+  margin: 20px 0;
+}
+
+.empty-icon {
+  font-size: 48px;
+  margin-bottom: 16px;
+}
+
+.empty-communities p {
+  font-size: 16px;
+  color: #536471;
+  margin: 8px 0;
+}
+
+.empty-hint {
+  font-size: 14px;
+  color: #8899a6;
+}
